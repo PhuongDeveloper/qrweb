@@ -400,6 +400,25 @@ function App() {
           </div>
 
           <AdBlock format="box" />
+
+          {/* Lời nhắn nhỏ của admin */}
+          <div style={{ 
+            background: '#fffcf0', 
+            border: '1px solid #fde047', 
+            borderRadius: '12px', 
+            padding: '12px 16px',
+            fontSize: '0.8rem',
+            color: '#854d0e',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '10px',
+            boxShadow: '0 4px 12px rgba(253, 224, 71, 0.15)'
+          }}>
+            <span style={{ fontSize: '1.2rem', lineHeight: '1' }}>💡</span>
+            <p style={{ margin: 0, lineHeight: 1.5 }}>
+              Quảng cáo là nhằm mục đích giúp ADMIN duy trì trang web, rất mong nó không làm ảnh hưởng trải nghiệm của bạn.
+            </p>
+          </div>
         </div>
 
         {/* CỘT PHẢI: Xem trước và Tải về */}
