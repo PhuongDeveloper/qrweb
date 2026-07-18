@@ -107,7 +107,7 @@ function App() {
             style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
             onError={(e) => { e.target.style.display = 'none'; }}
           />
-          <h1 className="section-title text-gradient" style={{ fontSize: '2.5rem', margin: 0 }}>
+          <h1 className="section-title text-gradient main-title">
             Trình tạo QR
           </h1>
         </div>
@@ -127,7 +127,7 @@ function App() {
             </h2>
 
             {/* Tab chọn nguồn */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', marginBottom: '1.25rem' }}>
+            <div className="tabs-grid">
               {SOURCE_TABS.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
@@ -309,27 +309,24 @@ function App() {
           {/* --- Chế độ thiết kế --- */}
           <div className="glass-panel" style={{ padding: '1.5rem' }}>
             <h2 className="section-title">Chế Độ Thiết Kế</h2>
-            <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.25rem' }}>
+            <div className="design-mode-buttons">
               <button
                 id="mode-standard"
-                className={`btn ${mode === 'standard' ? 'btn-primary' : 'btn-outline'}`}
-                style={{ flex: 1 }}
+                className={`btn design-btn ${mode === 'standard' ? 'btn-primary' : 'btn-outline'}`}
                 onClick={() => setMode('standard')}
               >
                 <QrCode size={17} /> Tiêu Chuẩn
               </button>
               <button
                 id="mode-image"
-                className={`btn ${mode === 'image' ? 'btn-primary' : 'btn-outline'}`}
-                style={{ flex: 1 }}
+                className={`btn design-btn ${mode === 'image' ? 'btn-primary' : 'btn-outline'}`}
                 onClick={() => setMode('image')}
               >
                 <ImageIcon size={17} /> Ảnh Nền
               </button>
               <button
                 id="mode-shape"
-                className={`btn ${mode === 'shape' ? 'btn-primary' : 'btn-outline'}`}
-                style={{ flex: 1 }}
+                className={`btn design-btn ${mode === 'shape' ? 'btn-primary' : 'btn-outline'}`}
                 onClick={() => {
                   setMode('shape');
                   if (qrColor === '#000000') setQrColor('#cc0000');
@@ -339,7 +336,7 @@ function App() {
               </button>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem', padding: '0.75rem', background: 'rgba(0,0,0,0.02)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+            <div className="color-picker-row" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem', padding: '0.75rem', background: 'rgba(0,0,0,0.02)', borderRadius: '8px', border: '1px solid var(--border)' }}>
               <label style={{ fontSize: '0.9rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <div style={{ width: '16px', height: '16px', borderRadius: '50%', background: qrColor, border: '1px solid rgba(0,0,0,0.1)' }}></div>
                 Màu sắc mã QR:

@@ -1,11 +1,35 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function AdBlock({ format = 'banner' }) {
   const isBanner = format === 'banner';
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const getAdCode = () => {
     if (isBanner) {
-      return `<html><body style="margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;">
+      if (isMobile) {
+        // 320x50 cho Mobile
+        return `<html><body style="margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;">
+<script>
+  atOptions = {
+    'key' : 'bb2646b39ae22324acd0746625756ed3',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/bb2646b39ae22324acd0746625756ed3/invoke.js"></script>
+</body></html>`;
+      } else {
+        // 728x90 cho Desktop
+        return `<html><body style="margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;">
 <script>
   atOptions = {
     'key' : '1f8d59504aa21187f13f3698b1227ea6',
@@ -17,6 +41,7 @@ export default function AdBlock({ format = 'banner' }) {
 </script>
 <script src="https://www.highperformanceformat.com/1f8d59504aa21187f13f3698b1227ea6/invoke.js"></script>
 </body></html>`;
+      }
     } else {
       return `<html><body style="margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;">
 <script>
@@ -36,9 +61,10 @@ export default function AdBlock({ format = 'banner' }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', margin: '1rem 0', width: '100%', overflow: 'hidden' }}>
       <iframe
+        key={isMobile ? 'mobile' : 'desktop'}
         srcDoc={getAdCode()}
-        width={isBanner ? 728 : 300}
-        height={isBanner ? 90 : 250}
+        width={isBanner ? (isMobile ? 320 : 728) : 300}
+        height={isBanner ? (isMobile ? 50 : 90) : 250}
         frameBorder="0"
         scrolling="no"
         style={{ maxWidth: '100%' }}

@@ -171,6 +171,48 @@ body {
   margin: 1rem auto;
 }
 
+/* Responsive Utils */
+.main-title {
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  margin: 0;
+}
+
+.tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.design-mode-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.design-btn {
+  flex: 1;
+}
+
+@media (max-width: 576px) {
+  .tabs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .design-mode-buttons {
+    flex-direction: column;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
+  
+  .color-picker-row {
+    flex-wrap: wrap;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
