@@ -7,6 +7,7 @@ export default function QRCanvasRenderer({
   imageSrc,
   shape,
   size = 500,
+  color = '#000000',
   placeholder = null  // Nội dung hiển thị khi chưa có dữ liệu QR hợp lệ
 }) {
   const canvasRef = useRef(null);
@@ -83,7 +84,7 @@ export default function QRCanvasRenderer({
         const centerBlackSize = 3 * cellSize * scale;
 
         // Khối đen ngoài cùng
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = color;
         ctx.fillRect(centerX - outerBlackSize / 2, centerY - outerBlackSize / 2, outerBlackSize, outerBlackSize);
 
         // Khối trắng bên trong
@@ -91,7 +92,7 @@ export default function QRCanvasRenderer({
         ctx.fillRect(centerX - innerWhiteSize / 2, centerY - innerWhiteSize / 2, innerWhiteSize, innerWhiteSize);
 
         // Khối đen tâm
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = color;
         ctx.fillRect(centerX - centerBlackSize / 2, centerY - centerBlackSize / 2, centerBlackSize, centerBlackSize);
       };
 
@@ -105,7 +106,7 @@ export default function QRCanvasRenderer({
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, size, size);
 
-      ctx.fillStyle = '#000000';
+      ctx.fillStyle = color;
       for (let row = 0; row < moduleCount; row++) {
         for (let col = 0; col < moduleCount; col++) {
           if (qr.isDark(row, col)) {
@@ -156,7 +157,7 @@ export default function QRCanvasRenderer({
 
           // Dùng màu đặc 100% để tăng độ tương phản tuyệt đối cho máy quét
           if (isDarkModule) {
-            ctx.fillStyle = '#000000';
+            ctx.fillStyle = color;
           } else {
             ctx.fillStyle = '#ffffff';
           }
@@ -230,7 +231,7 @@ export default function QRCanvasRenderer({
           }
 
           if (isDark) {
-            ctx.fillStyle = '#cc0000'; // Đỏ tươi
+            ctx.fillStyle = color; // Đổi màu lưới
             ctx.fillRect(col * heartCellSize, row * heartCellSize, Math.ceil(heartCellSize), Math.ceil(heartCellSize));
           }
         }
@@ -248,13 +249,13 @@ export default function QRCanvasRenderer({
         const innerWhiteSize = 5 * heartCellSize;
         const centerBlackSize = 3 * heartCellSize;
 
-        ctx.fillStyle = '#cc0000';
+        ctx.fillStyle = color;
         ctx.fillRect(centerX - outerBlackSize/2, centerY - outerBlackSize/2, outerBlackSize, outerBlackSize);
 
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(centerX - innerWhiteSize/2, centerY - innerWhiteSize/2, innerWhiteSize, innerWhiteSize);
 
-        ctx.fillStyle = '#cc0000';
+        ctx.fillStyle = color;
         ctx.fillRect(centerX - centerBlackSize/2, centerY - centerBlackSize/2, centerBlackSize, centerBlackSize);
       };
 
@@ -273,7 +274,7 @@ export default function QRCanvasRenderer({
       drawStandardQR();
     }
 
-  }, [text, mode, imageSrc, shape, size]);
+  }, [text, mode, imageSrc, shape, size, color]);
 
   return (
     <div className="glass-panel" style={{ padding: '20px', display: 'flex', justifyContent: 'center' }}>

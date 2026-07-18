@@ -17,7 +17,7 @@ function App() {
   const [sourceTab, setSourceTab] = useState('link');
 
   // Link / Text
-  const [linkText, setLinkText] = useState('https://phuongdev.com');
+  const [linkText, setLinkText] = useState('');
   const [bodyText, setBodyText] = useState('');
 
   // WiFi
@@ -36,14 +36,16 @@ function App() {
   const [mode, setMode] = useState('standard'); // 'standard', 'image', 'shape'
   const [imageSrc, setImageSrc] = useState(null);
   const [shape, setShape] = useState('heart');
+  const [qrColor, setQrColor] = useState('#000000');
 
   const fileInputRef = useRef(null);
+  const [showAdModal, setShowAdModal] = useState(false);
 
   // Tính nội dung QR theo tab nguồn hiện tại
   const qrText = useMemo(() => {
     switch (sourceTab) {
       case 'link':
-        return linkText || 'https://phuongdev.com';
+        return linkText || '';
       case 'text':
         return bodyText || '';
       case 'wifi':
@@ -57,11 +59,12 @@ function App() {
 
   // Thông báo hướng dẫn khi chưa nhập đủ dữ liệu
   const qrPlaceholder = useMemo(() => {
+    if (sourceTab === 'link' && !linkText) return 'Nhập đường dẫn để tạo mã QR';
     if (sourceTab === 'text' && !bodyText) return 'Nhập văn bản để tạo mã QR';
     if (sourceTab === 'wifi' && !wifiSsid) return 'Nhập tên mạng WiFi để tạo mã QR';
     if (sourceTab === 'vietqr' && !accountNo) return 'Nhập số tài khoản để tạo mã QR';
     return null;
-  }, [sourceTab, bodyText, wifiSsid, accountNo]);
+  }, [sourceTab, linkText, bodyText, wifiSsid, accountNo]);
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
@@ -76,6 +79,11 @@ function App() {
   };
 
   const handleDownload = () => {
+    setShowAdModal(true);
+  };
+
+  const executeDownload = () => {
+    setShowAdModal(false);
     const canvas = document.querySelector('canvas');
     if (canvas) {
       const url = canvas.toDataURL('image/png');
@@ -100,7 +108,7 @@ function App() {
             onError={(e) => { e.target.style.display = 'none'; }}
           />
           <h1 className="section-title text-gradient" style={{ fontSize: '2.5rem', margin: 0 }}>
-            Mã QR Nghệ Thuật
+            Trình tạo QR
           </h1>
         </div>
         <p className="text-sm">Tạo mã QR tĩnh tuyệt đẹp ngay trên trình duyệt của bạn.</p>
@@ -322,10 +330,28 @@ function App() {
                 id="mode-shape"
                 className={`btn ${mode === 'shape' ? 'btn-primary' : 'btn-outline'}`}
                 style={{ flex: 1 }}
-                onClick={() => setMode('shape')}
+                onClick={() => {
+                  setMode('shape');
+                  if (qrColor === '#000000') setQrColor('#cc0000');
+                }}
               >
                 <Sparkles size={17} /> Trái Tim
               </button>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem', padding: '0.75rem', background: 'rgba(0,0,0,0.02)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+              <label style={{ fontSize: '0.9rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ width: '16px', height: '16px', borderRadius: '50%', background: qrColor, border: '1px solid rgba(0,0,0,0.1)' }}></div>
+                Màu sắc mã QR:
+              </label>
+              <input 
+                type="color" 
+                value={qrColor} 
+                onChange={(e) => setQrColor(e.target.value)} 
+                style={{ width: '36px', height: '36px', padding: '0', border: 'none', borderRadius: '6px', cursor: 'pointer', background: 'transparent' }}
+                title="Chọn màu"
+              />
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Tùy chỉnh màu (Mặc định: Đen)</span>
             </div>
 
             {mode === 'image' && (
@@ -387,6 +413,7 @@ function App() {
               imageSrc={imageSrc}
               shape={shape}
               size={500}
+              color={qrColor}
               placeholder={qrPlaceholder}
             />
 
@@ -405,6 +432,72 @@ function App() {
           <AdBlock format="banner" />
         </div>
       </div>
+
+      {/* Ad Modal for Download */}
+      {showAdModal && (
+        <div style={{
+          position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+          backgroundColor: 'rgba(0, 0, 0, 0.7)', zIndex: 9999,
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+          backdropFilter: 'blur(4px)'
+        }}>
+          <div style={{
+            background: 'var(--glass-bg)',
+            border: '1px solid var(--border)',
+            borderRadius: '16px',
+            padding: '24px',
+            position: 'relative',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+          }}>
+            <button 
+              onClick={executeDownload}
+              style={{
+                position: 'absolute', top: '-15px', right: '-15px',
+                width: '36px', height: '36px', borderRadius: '50%',
+                background: 'var(--primary)', color: 'white',
+                border: 'none', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontWeight: 'bold', fontSize: '18px', boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
+                padding: 0
+              }}
+              title="Đóng và Tải xuống"
+            >
+              ✕
+            </button>
+            <h3 style={{ marginBottom: '16px', fontSize: '1.2rem', textAlign: 'center', color: 'var(--text)' }}>
+              Mã QR của bạn đã sẵn sàng!
+            </h3>
+            
+            <div style={{ width: '300px', height: '250px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px', overflow: 'hidden' }}>
+              <iframe
+                srcDoc={`<html><body style="margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;">
+<script>
+  atOptions = {
+    'key' : 'f4906f333d2d6d5ae2ab9b4f50cd485f',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/f4906f333d2d6d5ae2ab9b4f50cd485f/invoke.js"></script>
+</body></html>`}
+                width="300"
+                height="250"
+                frameBorder="0"
+                scrolling="no"
+              ></iframe>
+            </div>
+            
+            <p style={{ marginTop: '16px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+              Nhấn nút ✕ ở góc phải để tải xuống mã QR.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
